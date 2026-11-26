@@ -5,7 +5,6 @@ const SAVE_KEY = 'granecro.partida';
 const PREFS_KEY = 'granecro.expansion';
 
 let game = null;
-let toast = '';
 let shownCard = null; // última carta dibujada en grande, para animar solo los cambios
 let lastStats = null;
 
@@ -205,18 +204,12 @@ function render() {
   renderHeader();
   renderStats();
   renderCard();
-  $('#toast').textContent = toast;
   renderActions();
   renderCourses();
 }
 
 function doAction(id) {
-  toast = act(game, id);
-  // Reiniciar la animación del aviso
-  const t = $('#toast');
-  t.style.animation = 'none';
-  void t.offsetWidth;
-  t.style.animation = '';
+  act(game, id);
   render();
   if (game.over) {
     clearSaved();
@@ -241,7 +234,6 @@ function showEnd() {
 
 function startGame(expansion, target) {
   game = newGame(expansion, target);
-  toast = '';
   beginGame();
 }
 
@@ -337,7 +329,6 @@ $('#continue-btn').addEventListener('click', () => {
   const saved = loadSaved();
   if (!saved) return refreshHome();
   game = saved;
-  toast = '';
   beginGame();
 });
 $('#back-home').addEventListener('click', () => { refreshHome(); show('screen-home'); });
